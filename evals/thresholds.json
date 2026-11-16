@@ -1,0 +1,45 @@
+{
+  "_comment": "Regression floors per search index, measured on the 78-case golden set (2026-11-09) with ~0.03-0.05 of slack. Results are deterministic (ties break by title and chunk position; hybrid replays recorded embeddings from evals/embeddings.json). Raise the floors when retrieval improves; never lower them to make a change pass. acl_leaks must always be 0.",
+  "fts": {
+    "min": {
+      "recall@1": 0.5,
+      "recall@3": 0.72,
+      "recall@5": 0.78,
+      "mrr": 0.62,
+      "refusal_rate": 0.23,
+      "restricted_pass_rate": 1.0
+    },
+    "max": {
+      "acl_leaks": 0
+    }
+  },
+  "hybrid": {
+    "_comment": "Re-baselined on the 126-case set (2026-11-24): recall@1 0.910, recall@3 0.987, recall@5 1.000, mrr 0.949, refusal_rate 0.833, near_refusal_rate 0.083. near_refusal_rate is the known weak spot (12 unanswerable questions next to covered topics); the floor is the baseline, to be raised as refusals improve.",
+    "min": {
+      "recall@1": 0.88,
+      "recall@3": 0.96,
+      "recall@5": 0.98,
+      "mrr": 0.92,
+      "refusal_rate": 0.75,
+      "near_refusal_rate": 0.05,
+      "restricted_pass_rate": 1.0
+    },
+    "max": {
+      "acl_leaks": 0
+    }
+  },
+  "followups": {
+    "_comment": "30 two-turn conversations (evals/followups.jsonl, 2026-11-24). Measured hybrid: policy recall@5 0.964, mrr 0.884, 40% of rewrites skipped. The policy must keep the ideal rewrite's recall while skipping rewrites.",
+    "hybrid": {
+      "min": {
+        "policy_recall@5": 0.93,
+        "policy_mrr": 0.85,
+        "skip_rate": 0.35,
+        "restricted_pass_rate": 1.0
+      },
+      "max": {
+        "acl_leaks": 0
+      }
+    }
+  }
+}

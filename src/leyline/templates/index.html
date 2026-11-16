@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set entry = "chat" %}
+{% set active = "ask" %}
+{% block title %}Ask / Leyline{% endblock %}
+{% block body_class %}flex h-dvh flex-col{% endblock %}
+{% block main_class %}min-h-0 flex-1{% endblock %}
+{% block main %}
+<div class="relative grid h-full grid-rows-1 md:grid-cols-[18rem_1fr]">
+    <aside id="sidebar" aria-label="Conversations"
+           class="absolute inset-y-0 left-0 z-20 flex w-72 -translate-x-full flex-col border-r border-line bg-bg transition-transform data-open:translate-x-0 md:static md:z-auto md:translate-x-0">
+        <div class="p-3">
+            <button id="new-chat" class="btn btn-primary w-full" type="button">{New chat}</button>
+        </div>
+        <div class="label px-4 pb-2 marker">Conversations</div>
+        <ul id="conversation-list" class="min-h-0 flex-1 overflow-y-auto"></ul>
+        <div class="border-t border-line p-3">
+            <button id="escalate-button" class="btn btn-quiet w-full" type="button">{Contact support}</button>
+        </div>
+    </aside>
+
+    <section class="flex min-h-0 flex-col">
+        <h1 class="sr-only">Ask Leyline</h1>
+        <div class="flex items-center gap-2 border-b border-line px-4 py-2 md:hidden">
+            <button id="menu-button" class="btn btn-quiet btn-sm" type="button" aria-controls="sidebar" aria-expanded="false">{Chats}</button>
+        </div>
+        <div id="messages" role="log" aria-live="polite" aria-label="Conversation"
+             class="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-6 md:px-10"></div>
+        <div id="status" class="sr-only" aria-live="assertive"></div>
+        <form id="composer" class="flex items-end gap-3 border-t border-line bg-bg/80 p-4" autocomplete="off">
+            <label for="message-input" class="sr-only">Your question</label>
+            <textarea id="message-input" class="field max-h-40 resize-none" rows="1" maxlength="2000"
+                      placeholder="Ask an IT question&hellip;"></textarea>
+            <button id="send-button" class="btn btn-primary" type="submit">{Send}</button>
+            <button id="stop-button" class="btn btn-danger" type="button" hidden>{Stop}</button>
+        </form>
+    </section>
+</div>
+
+{% include "partials/ticket_dialog.html" %}
+{% endblock %}

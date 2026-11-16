@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set entry = "tickets" %}
+{% set active = "tickets" %}
+{% block title %}Tickets / Leyline{% endblock %}
+{% block main_class %}mx-auto max-w-6xl px-4 py-10 md:px-8{% endblock %}
+{% block main_attrs %}data-agent="{{ 'true' if 'support_agent' in user.roles else 'false' }}"{% endblock %}
+{% block main %}
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+        <h1 class="display text-4xl sm:text-5xl">Tickets/</h1>
+        <p class="mt-3 max-w-xl text-muted">Questions the assistant could not settle go to people. Support sees only what you write in a ticket.</p>
+    </div>
+    <button id="new-ticket" class="btn btn-primary" type="button">{New ticket}</button>
+</div>
+<div id="notice" class="mb-3 min-h-6 text-sm text-danger" role="alert"></div>
+<div class="grid gap-6 md:grid-cols-[22rem_1fr]">
+    <div class="grid content-start gap-6">
+        <section class="card p-0" aria-labelledby="mine-title">
+            <h2 id="mine-title" class="card-title border-b border-line p-4 mb-0"><span class="marker">My tickets</span></h2>
+            <ul id="mine" class="max-h-96 list-none overflow-y-auto p-0"></ul>
+        </section>
+        <section id="queue-section" class="card p-0" aria-labelledby="queue-title" hidden>
+            <div class="flex items-center justify-between gap-2 border-b border-line p-4">
+                <h2 id="queue-title" class="card-title mb-0"><span class="marker">Support queue</span></h2>
+                <label class="sr-only" for="queue-filter">Show</label>
+                <select id="queue-filter" class="field w-auto py-1 text-sm">
+                    <option value="">All</option><option value="open">Open</option>
+                    <option value="in_progress">In progress</option><option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+            <ul id="queue" class="max-h-96 list-none overflow-y-auto p-0"></ul>
+        </section>
+    </div>
+    <section id="detail" class="card min-h-96" aria-live="polite"></section>
+</div>
+{% include "partials/ticket_dialog.html" %}
+{% endblock %}

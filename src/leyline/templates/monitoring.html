@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set entry = "monitoring" %}
+{% set active = "signals" %}
+{% block title %}Signals / Leyline{% endblock %}
+{% block main_class %}mx-auto max-w-6xl px-4 py-10 md:px-8{% endblock %}
+{% block main %}
+<div class="mb-8">
+    <h1 class="display text-4xl sm:text-5xl">Signals/</h1>
+    <p class="mt-3 max-w-xl text-muted">Security and system events, stored append-only. Events carry ids and reasons, never questions, answers or document text.</p>
+</div>
+
+<div id="cards" class="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7"></div>
+
+<section class="card mb-8" aria-labelledby="types-title">
+    <h2 id="types-title" class="card-title"><span class="marker">Events by type</span></h2>
+    <ul id="bars" class="m-0 list-none p-0"></ul>
+</section>
+
+<section class="card mb-8" aria-labelledby="usage-title">
+    <h2 id="usage-title" class="card-title"><span class="marker">Model usage, last 7 days</span></h2>
+    <p id="usage-note" class="mb-3 text-sm text-muted"></p>
+    <div class="overflow-x-auto">
+        <table class="table">
+            <thead><tr><th>Day</th><th>Answers</th><th>Prompt tokens</th><th>Answer tokens</th><th>Cost (USD)</th></tr></thead>
+            <tbody id="usage-body"></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="events-title">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="events-title" class="card-title mb-0"><span class="marker">Recent events</span></h2>
+        <div class="flex flex-wrap items-center gap-3">
+            <label class="sr-only" for="type-filter">Event type</label>
+            <select id="type-filter" class="field w-auto py-1 text-sm"><option value="">All types</option></select>
+            <label class="sr-only" for="limit-filter">How many</label>
+            <select id="limit-filter" class="field w-auto py-1 text-sm">
+                <option value="25">25</option><option value="50">50</option>
+                <option value="100">100</option><option value="200">200</option>
+            </select>
+            <label class="label flex items-center gap-2"><input id="live" type="checkbox" class="accent-lime" checked> Live</label>
+            <button id="refresh" class="btn btn-quiet btn-sm" type="button">{Refresh}</button>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="table">
+            <thead><tr><th>Time</th><th>Type</th><th>User</th><th>Status</th><th>Reason</th><th>Details</th></tr></thead>
+            <tbody id="events-body"></tbody>
+        </table>
+    </div>
+    <div id="status" class="label mt-3" role="status" aria-live="polite"></div>
+</section>
+{% endblock %}
