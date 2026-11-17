@@ -187,11 +187,18 @@ class Stack:
         )
 
     def documents(self) -> list[dict]:
-        response = self.sessions["kim.admin"].get(
-            f"{APP}/api/admin/documents",
-            headers={"Accept": "application/json"},
-            timeout=15,
-        )
+        # All demo users share one client IP. Listing after the last ACL check
+        # can hit its window even though chat and audit reads already retry.
+        # Keep the same bounded wait; other errors must still fail immediately.
+        for attempt in range(8):
+            response = self.sessions["kim.admin"].get(
+                f"{APP}/api/admin/documents",
+                headers={"Accept": "application/json"},
+                timeout=15,
+            )
+            if response.status_code != 429 or attempt == 7:
+                break
+            time.sleep(10)
         check(
             response.status_code == 200,
             f"admin listing returned {response.status_code}",
