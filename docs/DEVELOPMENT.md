@@ -51,6 +51,17 @@ docker build -t leyline:dev .
 policy blocks compiled extensions, install the pure-Python build with
 `pip install --no-binary mypy --force-reinstall mypy`.
 
+If Application Control also blocks a native dependency such as `librt`, the
+pure-Python mypy build is insufficient. Run the same check in a disposable Linux
+container instead (PowerShell, from the repository root):
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/workspace,readonly" -w /workspace python:3.13-slim sh -c 'python -m venv /tmp/check-venv && /tmp/check-venv/bin/pip install -r requirements-dev.txt && /tmp/check-venv/bin/mypy --cache-dir /tmp/mypy-cache'
+```
+
+This mounts source read-only and installs check dependencies only inside the
+container; it does not change Windows Application Control policy.
+
 ## Database and migrations
 
 The schema lives in `src/leyline/db/models.py` and is changed only through Alembic migrations in `src/leyline/db/migrations/versions/`. The driver is **pg8000** (pure Python), so the same code runs on locked-down laptops, in CI and in the container. The pgvector extension is created by the first migration.
