@@ -195,6 +195,16 @@ embedded text: recall@5 1.000 to 0.987). To measure a reranker again:
 
 ## Running it
 
+When the full Compose stack is running, use a separate evaluation database
+(for example, `CREATE DATABASE leyline_evals`) and point `DATABASE_URL` at it
+before running migrations and the commands below. Use a separate
+`BLOB_CONTAINER` in local Azurite as well. Do not share an ingestion queue with
+the application's background worker: it may claim evaluation jobs using its
+own embedding configuration, leaving a mixture of keyword-only and embedded
+documents. The CLI drains its own queue; no separate worker is needed for the
+evaluation database. Keep the failed run as evidence if this happens, then
+repeat in isolation without changing thresholds.
+
 ```powershell
 python -m leyline.evals --seed                                   # keyword search
 python -m leyline.evals --index hybrid --embeddings evals/embeddings.json --seed --reindex --check evals/thresholds.json
