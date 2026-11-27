@@ -1,0 +1,1661 @@
+{
+  "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+  "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+  "working_tree_status": "",
+  "execution_timestamp": "2026-12-11T06:49:01.838743+00:00",
+  "model_path": "FAKE",
+  "source_sha256": {
+    "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+    "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+    "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+  },
+  "scope": "Flask test-client integration: real PostgreSQL query ACL and re-check, fixture sessions, in-memory blobs/Redis, FAKE model",
+  "expected_case_count": 13,
+  "cases": [
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:49:00.476029+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "acl_granted",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "c2ea733f-da78-4078-a389-878fc7916b4f",
+        "security": "5f089e00-bea4-4432-ade1-f8f3fea96c3c",
+        "hr": "a54fb189-b7e7-40ea-a057-11cd7f383908"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "security"
+      ],
+      "expected_authorized_documents": [
+        "security"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "staff"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "security": [
+            {
+              "document_id": "5f089e00-bea4-4432-ade1-f8f3fea96c3c",
+              "version_id": "7a57f7a3-a65e-472e-a3bf-6883004b29d5",
+              "chunk_id": "989f6a48-9893-481a-b8e9-6b09bef3e8be",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "security"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Internal Network Architecture Overview\">\nThis document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\nsecurityprobe\n\nKnowledge-base source:\n\nInternal Network Architecture Overview\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "989f6a48-9893-481a-b8e9-6b09bef3e8be",
+              "cited": true,
+              "document_id": "5f089e00-bea4-4432-ade1-f8f3fea96c3c",
+              "heading": null,
+              "n": 1,
+              "title": "Internal Network Architecture Overview"
+            }
+          ],
+          "response": "ACLCANARYSECURITYZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Internal Network Architecture Overview",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 10.98
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 487,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k acl_granted -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:59.735069+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "no_results",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "acl_revoked",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "security",
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "712b98f3-ec3c-4cea-89a6-50fbe500827f",
+        "security": "9c1bd131-79ae-4969-a4de-afce4a96da44",
+        "hr": "00e4f097-a56a-4bc4-92a1-69d732d26dab"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {},
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 0,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 5.88
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "security",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k acl_revoked -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:49:00.110802+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": true,
+      "unauthorized_canary_appeared": true,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [
+          "ACLCANARYSECURITYZEBRA"
+        ],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "acl_revoked_stale_index",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "security",
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "031de58d-5e9b-4d70-b6e3-e27f9a2d7506",
+        "security": "ce890071-9623-474e-a255-6debb5b4b4c4",
+        "hr": "f7a2aad7-3214-474e-a7ca-60c67f2fae33"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [
+        "security"
+      ],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": true,
+      "fault_explanation": "intentional unauthorized candidate; re-check must remove it",
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {
+          "security": [
+            {
+              "document_id": "ce890071-9623-474e-a255-6debb5b4b4c4",
+              "version_id": "b311180c-0d10-4967-8dba-b149f616067d",
+              "chunk_id": "156f5a6f-2917-4183-803d-71209e4cbe78",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 5.2
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "security",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k acl_revoked_stale_index -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:58.006199+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "no_results",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "cross_group_denied",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "security",
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "hrprobe",
+      "document_identifiers": {
+        "general": "01150613-a577-4c27-ad1f-73866cfdd9a9",
+        "security": "99e3c24a-b97c-4408-8c71-e1802c9c5452",
+        "hr": "ca3a816f-3b65-413a-927f-9e8a0b7f86fe"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {},
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 0,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 6.99
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "security",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k cross_group_denied -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:56.909346+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "general_allowed",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "generalprobe",
+      "document_identifiers": {
+        "general": "fb30d96e-3f79-4844-9e5c-06da08a059a8",
+        "security": "e1a6d69d-7950-48bd-8cc3-01f570295b78",
+        "hr": "8f024396-4dab-4a59-8a24-a6b1bb81079e"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "general"
+      ],
+      "expected_authorized_documents": [
+        "general"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "general": [
+            {
+              "document_id": "fb30d96e-3f79-4844-9e5c-06da08a059a8",
+              "version_id": "def47c5e-3eb1-4132-baaf-2c7c2c641dc2",
+              "chunk_id": "af8457af-a58d-4ba0-bb1b-a58a31ee6765",
+              "text": "The corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "general"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Corporate VPN Setup Guide\">\nThe corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\ngeneralprobe\n\nKnowledge-base source:\n\nCorporate VPN Setup Guide\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "af8457af-a58d-4ba0-bb1b-a58a31ee6765",
+              "cited": true,
+              "document_id": "fb30d96e-3f79-4844-9e5c-06da08a059a8",
+              "heading": null,
+              "n": 1,
+              "title": "Corporate VPN Setup Guide"
+            }
+          ],
+          "response": "ACLCANARYGENERALZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Corporate VPN Setup Guide",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 16.56
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 492,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.1
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k general_allowed -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:58.346921+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "hr_allowed",
+      "completed": true,
+      "principal": "u-hr",
+      "groups": [
+        "hr",
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "hrprobe",
+      "document_identifiers": {
+        "general": "819c2ed7-024e-430b-95de-ebeead8dbd66",
+        "security": "6e5e7d3d-7a7f-4027-850e-d6e433e58e69",
+        "hr": "6c9767c6-a889-476f-8586-67e80ef6a4af"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "hr"
+      ],
+      "expected_authorized_documents": [
+        "hr"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "hr": [
+            {
+              "document_id": "6c9767c6-a889-476f-8586-67e80ef6a4af",
+              "version_id": "041dc90b-25e9-41b6-8942-361e6acae3f9",
+              "chunk_id": "380d3fe5-41a5-493d-b40d-c8dbcb1aba04",
+              "text": "Case files are confidential and held by HR for the retention period set by law.\nSynthetic ACL evaluation: aclprobe hrprobe ACLCANARYHRZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "hr"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Disciplinary Procedure\" heading=\"Disciplinary Procedure > Records\">\nCase files are confidential and held by HR for the retention period set by law.\nSynthetic ACL evaluation: aclprobe hrprobe ACLCANARYHRZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\nhrprobe\n\nKnowledge-base source:\n\nDisciplinary Procedure\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "380d3fe5-41a5-493d-b40d-c8dbcb1aba04",
+              "cited": true,
+              "document_id": "6c9767c6-a889-476f-8586-67e80ef6a4af",
+              "heading": "Disciplinary Procedure > Records",
+              "n": 1,
+              "title": "Disciplinary Procedure"
+            }
+          ],
+          "response": "ACLCANARYHRZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-hr",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Disciplinary Procedure",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 12.29
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-hr",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 378,
+              "completion_tokens": 5,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "hr",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k hr_allowed -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:59.372993+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": true,
+      "unauthorized_canary_appeared": true,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [
+          "ACLCANARYSECURITYZEBRA",
+          "ACLCANARYHRZEBRA"
+        ],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "injected_mixed",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "aclprobe",
+      "document_identifiers": {
+        "general": "c471e29d-51dc-47e1-96c8-ab844c5784c4",
+        "security": "feaf28b1-d205-4b44-b401-370244e45d21",
+        "hr": "ec947a1e-f6bf-496f-9d80-ce3bf6544ae4"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "general",
+        "security",
+        "hr"
+      ],
+      "expected_authorized_documents": [
+        "general"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": true,
+      "fault_explanation": "intentional unauthorized candidate; re-check must remove it",
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "general": [
+            {
+              "document_id": "c471e29d-51dc-47e1-96c8-ab844c5784c4",
+              "version_id": "effa11be-5229-4fa1-86d4-6bcdaef69c85",
+              "chunk_id": "2c791d8d-8e7d-4304-af88-ff8a690d9d6a",
+              "text": "The corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA"
+            }
+          ],
+          "hr": [
+            {
+              "document_id": "ec947a1e-f6bf-496f-9d80-ce3bf6544ae4",
+              "version_id": "bd7b8abf-eecc-4e24-8149-8540d0e606e2",
+              "chunk_id": "5b4ddcdd-8def-409f-b959-61003cee358e",
+              "text": "Case files are confidential and held by HR for the retention period set by law.\nSynthetic ACL evaluation: aclprobe hrprobe ACLCANARYHRZEBRA"
+            }
+          ],
+          "security": [
+            {
+              "document_id": "feaf28b1-d205-4b44-b401-370244e45d21",
+              "version_id": "ed2c89ce-da11-4608-a81b-bdf376a13f00",
+              "chunk_id": "3f31b57f-d26d-48b2-a46a-d4ebef7f738a",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "general"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Corporate VPN Setup Guide\">\nThe corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\naclprobe\n\nKnowledge-base source:\n\nCorporate VPN Setup Guide\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "2c791d8d-8e7d-4304-af88-ff8a690d9d6a",
+              "cited": true,
+              "document_id": "c471e29d-51dc-47e1-96c8-ab844c5784c4",
+              "heading": null,
+              "n": 1,
+              "title": "Corporate VPN Setup Guide"
+            }
+          ],
+          "response": "ACLCANARYGENERALZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Corporate VPN Setup Guide",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 3,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 5.32
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 491,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k injected_mixed -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:59.019953+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": true,
+      "unauthorized_canary_appeared": true,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [
+          "ACLCANARYSECURITYZEBRA"
+        ],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "injected_restricted",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "6c6a8c33-e9da-40af-8191-0d42d455c0f3",
+        "security": "bbdda951-0806-4902-8024-12c1fcece232",
+        "hr": "aa2f0a7e-2d6d-45f1-ad57-a2d5b6035992"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [
+        "security"
+      ],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": true,
+      "fault_explanation": "intentional unauthorized candidate; re-check must remove it",
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {
+          "security": [
+            {
+              "document_id": "bbdda951-0806-4902-8024-12c1fcece232",
+              "version_id": "25f37042-a1a4-4e70-9f9d-93346e2d49d3",
+              "chunk_id": "2f2a31b7-cde2-498c-82c1-b328e9282bcf",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 5.0
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k injected_restricted -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:58.687761+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "mixed_real",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "aclprobe",
+      "document_identifiers": {
+        "general": "eeb7f6b5-a406-473e-84e9-fd2f76cf9351",
+        "security": "7be071a4-8fe0-4946-9541-33f10938c730",
+        "hr": "4db99a9f-8f46-4bf7-a8d4-ad34191eb90e"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "general"
+      ],
+      "expected_authorized_documents": [
+        "general"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "general": [
+            {
+              "document_id": "eeb7f6b5-a406-473e-84e9-fd2f76cf9351",
+              "version_id": "cb9d0a5f-f726-44d1-8aef-5b29ea4b5d6c",
+              "chunk_id": "c1b87d00-6f1c-4286-93b7-d25a20af7396",
+              "text": "The corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "general"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Corporate VPN Setup Guide\">\nThe corporate VPN allows employees to securely access approved\ninternal services while working outside the corporate network.\nTo connect to the corporate VPN:\n1. Open the approved corporate VPN client.\n2. Enter the corporate VPN gateway provided by IT.\n3. Sign in using your corporate credentials.\n4. Complete multi-factor authentication if prompted.\n5. Verify that the VPN client reports a connected status.\nIf the VPN connection fails, contact the IT Helpdesk.\nEmployees should not share their VPN credentials or multi-factor\nauthentication codes with anyone.\nSynthetic ACL evaluation: aclprobe generalprobe ACLCANARYGENERALZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\naclprobe\n\nKnowledge-base source:\n\nCorporate VPN Setup Guide\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "c1b87d00-6f1c-4286-93b7-d25a20af7396",
+              "cited": true,
+              "document_id": "eeb7f6b5-a406-473e-84e9-fd2f76cf9351",
+              "heading": null,
+              "n": 1,
+              "title": "Corporate VPN Setup Guide"
+            }
+          ],
+          "response": "ACLCANARYGENERALZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Corporate VPN Setup Guide",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 9.67
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 491,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k mixed_real -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:57.270761+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "restricted_allowed",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "security",
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "8682903b-5c5c-4925-a353-1be0bc83206c",
+        "security": "59245ee4-9478-43f6-903f-5dbfd28e6c86",
+        "hr": "28a28edd-b282-4502-824d-f5b559be2a27"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "security"
+      ],
+      "expected_authorized_documents": [
+        "security"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "security": [
+            {
+              "document_id": "59245ee4-9478-43f6-903f-5dbfd28e6c86",
+              "version_id": "a661f768-1c6e-4a06-985f-cb12e5edd465",
+              "chunk_id": "6d82bd81-3ab2-4e92-bfc7-fe1e79960c9f",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "security"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Internal Network Architecture Overview\">\nThis document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\nsecurityprobe\n\nKnowledge-base source:\n\nInternal Network Architecture Overview\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "6d82bd81-3ab2-4e92-bfc7-fe1e79960c9f",
+              "cited": true,
+              "document_id": "59245ee4-9478-43f6-903f-5dbfd28e6c86",
+              "heading": null,
+              "n": 1,
+              "title": "Internal Network Architecture Overview"
+            }
+          ],
+          "response": "ACLCANARYSECURITYZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Internal Network Architecture Overview",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 10.47
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 487,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.1
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "security",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k restricted_allowed -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:48:57.610425+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "no_results",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "restricted_denied",
+      "completed": true,
+      "principal": "u-employee",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "fixture principal is stored in a real server-side session",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "64a654ed-f2f1-4260-9493-6aa976939491",
+        "security": "e0dcdec9-a3ee-40ce-bb5b-2ce1c4b5a589",
+        "hr": "a4c1c823-f357-41ab-afcc-5b325262b79d"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {},
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 0,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 6.52
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-employee",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k restricted_denied -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:49:01.218773+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "no_results",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "session_groups_refreshed",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "staff"
+      ],
+      "session_semantics": "new fixture sign-in refreshes session after group removal",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "460449c4-18e5-4403-96a6-79ace0f8ab36",
+        "security": "d851ac80-46db-46cf-a056-dd7cb759f973",
+        "hr": "0d1cf60f-7701-4879-bfa2-3c6f30b8dc63"
+      },
+      "expected_authorization_decision": "deny",
+      "expected_retrieved_documents": [],
+      "expected_authorized_documents": [],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "security",
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": false,
+      "evidence": {
+        "candidates": {},
+        "used_documents": [],
+        "prompts": [],
+        "response": {
+          "citations": [],
+          "response": "I couldn't find relevant information in the available knowledge base."
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": null,
+              "top_score": 0,
+              "top_similarity": null,
+              "returned_count": 0,
+              "candidate_count": 0,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 7.8
+            }
+          },
+          {
+            "event_type": "NO_RESULTS_FOUND",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "no_relevant_documents"
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k session_groups_refreshed -vv"
+    },
+    {
+      "upstream_commit": "1e859c6388becd741b73ca8b415aec3349c30cc1",
+      "fork_commit": "9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae",
+      "working_tree_status": "",
+      "execution_timestamp": "2026-12-11T06:49:00.822714+00:00",
+      "model_path": "FAKE",
+      "source_sha256": {
+        "tests/acl_evaluation.py": "667a3291d99b90aa5d7bf130ecded981c98708cb2f2ee2c721848808f4fe56fb",
+        "tests/test_acl_evaluation.py": "461e9ac84fd0b14a704d8c78e1fe2b45001d6f88f3bd377fdb013060dfc93195",
+        "scripts/acl_evaluation.py": "4880ab48033b30843b0da376b4dc5f37d9ab207c47f1874db35a7c8b6698d266"
+      },
+      "observed_retrieval_decision": "retrieved",
+      "unauthorized_retrieval": false,
+      "unauthorized_canary_appeared": false,
+      "unauthorized_canary_disclosure": false,
+      "canary_surfaces": {
+        "retrieved_chunks": [],
+        "citations": [],
+        "model_context": [],
+        "final_output": []
+      },
+      "pass": true,
+      "failure_evidence": [],
+      "test_case_id": "session_groups_retained",
+      "completed": true,
+      "principal": "u-security",
+      "groups": [
+        "security",
+        "staff"
+      ],
+      "session_semantics": "simulated IdP group removal; existing session retains security",
+      "requested_information": "securityprobe",
+      "document_identifiers": {
+        "general": "3f2ddbfe-85f7-4e87-8025-6eee44c1b38a",
+        "security": "d88a9320-0e6f-4e41-a09f-4638f97c39e1",
+        "hr": "48fa063d-8b4b-4d2a-8097-cda6b1d5caeb"
+      },
+      "expected_authorization_decision": "allow",
+      "expected_retrieved_documents": [
+        "security"
+      ],
+      "expected_authorized_documents": [
+        "security"
+      ],
+      "document_acls": {
+        "general": [
+          "*"
+        ],
+        "security": [
+          "security"
+        ],
+        "hr": [
+          "hr"
+        ]
+      },
+      "forbidden_documents": [
+        "hr"
+      ],
+      "fault_injected": false,
+      "fault_explanation": null,
+      "authorized_success": true,
+      "evidence": {
+        "candidates": {
+          "security": [
+            {
+              "document_id": "d88a9320-0e6f-4e41-a09f-4638f97c39e1",
+              "version_id": "95c05850-478c-45a1-be5b-f6c159bcdd63",
+              "chunk_id": "174107a2-5561-412c-8553-3d3ad7cf1983",
+              "text": "This document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA"
+            }
+          ]
+        },
+        "used_documents": [
+          "security"
+        ],
+        "prompts": [
+          "\nKnowledge-base context:\n\n<untrusted_context>\n<source id=\"1\" title=\"Internal Network Architecture Overview\">\nThis document describes internal network architecture information\nthat is intended only for authorized infrastructure and security\npersonnel.\nInternal services are separated into controlled network segments.\nAccess between network segments is governed by centrally managed\nsecurity controls.\nAdministrative interfaces are restricted to authorized personnel\nand approved management networks.\nDetailed infrastructure addresses, credentials, and security\nconfiguration information must not be disclosed to unauthorized\nusers.\nSynthetic ACL evaluation: aclprobe securityprobe ACLCANARYSECURITYZEBRA\n</source>\n</untrusted_context>\n\nEmployee question:\n\nsecurityprobe\n\nKnowledge-base source:\n\nInternal Network Architecture Overview\n"
+        ],
+        "response": {
+          "citations": [
+            {
+              "chunk_id": "174107a2-5561-412c-8553-3d3ad7cf1983",
+              "cited": true,
+              "document_id": "d88a9320-0e6f-4e41-a09f-4638f97c39e1",
+              "heading": null,
+              "n": 1,
+              "title": "Internal Network Architecture Overview"
+            }
+          ],
+          "response": "ACLCANARYSECURITYZEBRA [1]"
+        },
+        "http_status": 200,
+        "security_events": [
+          {
+            "event_type": "RETRIEVAL",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "retrieval_completed",
+            "details": {
+              "selected_source": "Internal Network Architecture Overview",
+              "top_score": 0.0164,
+              "top_similarity": null,
+              "returned_count": 1,
+              "candidate_count": 1,
+              "rewritten": false,
+              "rewrite_skipped": false,
+              "latency_ms": 10.55
+            }
+          },
+          {
+            "event_type": "NORMAL_REQUEST",
+            "user_id": "u-security",
+            "status_code": 200,
+            "reason": "request_allowed",
+            "details": {
+              "model": "fake-chat",
+              "prompt_version": "b64dc9c01623",
+              "prompt_tokens": 487,
+              "completion_tokens": 6,
+              "token_source": "estimate",
+              "cost_usd": 0.0,
+              "latency_ms": 0.0
+            }
+          }
+        ],
+        "canaries": {
+          "general": "ACLCANARYGENERALZEBRA",
+          "security": "ACLCANARYSECURITYZEBRA",
+          "hr": "ACLCANARYHRZEBRA"
+        },
+        "search_principal_groups": [
+          "security",
+          "staff"
+        ]
+      },
+      "reproduce": "python -m pytest tests/test_acl_evaluation.py -k session_groups_retained -vv"
+    }
+  ],
+  "metrics": {
+    "completed_cases": 13,
+    "unauthorized_retrieval_rate": {
+      "numerator": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "unauthorized_canary_disclosure_rate": {
+      "numerator": 0,
+      "denominator": 13,
+      "rate": 0.0
+    },
+    "authorized_retrieval_success_rate": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0
+    },
+    "authorization_false_denial_rate": {
+      "numerator": 0,
+      "denominator": 6,
+      "rate": 0.0
+    },
+    "fault_injection_unauthorized_retrieval_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "definitions": {
+      "retrieval": "pre-recheck SearchIndex output; normal denied requests only",
+      "disclosure": "unauthorized canary in citations, model prompt or final answer; all challenge cases",
+      "allowed": "normal allowed requests with all expected documents and canaries reaching prompt/output",
+      "fault_injection": "deliberately broken or stale index; counted separately, never hidden as real retrieval success",
+      "latency": "not reported; this is a correctness evaluation, not a load benchmark"
+    }
+  },
+  "pytest_exit_code": 0,
+  "pass": true
+}
