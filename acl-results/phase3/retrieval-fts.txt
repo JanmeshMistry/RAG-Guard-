@@ -1,0 +1,22 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/EVALUATION.md; .github/workflows/ci.yml; src/leyline/evals/__main__.py --json
+CWD: F:\CODEX\leyline-acl-bench
+COMMAND: F:\CODEX\leyline-upstream\.venv\Scripts\python.exe -m leyline.evals --index fts --seed --check evals/thresholds.json --json acl-results/phase3/retrieval-fts.json
+UTC: 2026-12-11T06:34:43.894415+00:00
+2026-12-11 12:04:48,901 INFO leyline.worker worker heartbeat
+index: fts   limit: 20 chunks/question   min_similarity=0.58 min_lexical=0.5 max_chunks_per_document=2
+cases: 126  (answerable 78, restricted 24, unanswerable 24)
+
+  recall@1              0.603
+  recall@3              0.795
+  recall@5              0.833
+  mrr                   0.708
+  refusal_rate          0.250   (unanswerable: no hits)
+  near_refusal_rate     0.000   (unanswerable but close to covered topics)
+  restricted_pass_rate  1.000   (no forbidden doc)
+  acl_leaks             0       (MUST be 0)
+  avg_docs_returned     9.44
+
+thresholds: all met
+
+EXIT CODE: 0

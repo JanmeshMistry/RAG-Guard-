@@ -1,0 +1,301 @@
+{
+  "index": "fts",
+  "options": {
+    "candidates": 40,
+    "rrf_k": 60,
+    "min_similarity": 0.58,
+    "min_lexical": 0.5,
+    "max_chunks_per_document": 2,
+    "query_prefix": "search_query: ",
+    "strict_embedding": false
+  },
+  "summary": {
+    "recall@1": 0.6025641025641025,
+    "recall@3": 0.7948717948717948,
+    "recall@5": 0.8333333333333334,
+    "mrr": 0.7079967753044676,
+    "refusal_rate": 0.25,
+    "near_refusal_rate": 0.0,
+    "restricted_pass_rate": 1.0,
+    "acl_leaks": 0.0,
+    "avg_docs_returned": 9.444444444444445
+  },
+  "score_samples": {
+    "answerable": [
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082
+    ],
+    "unanswerable": [
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082,
+      0.01639344262295082
+    ]
+  },
+  "sweep": [],
+  "failures": [
+    {
+      "id": "a005",
+      "persona": "employee",
+      "note": "expected ['IT-WIFI-001', 'FAC-VIS-001'], got ['GEN-VPN-001', 'IT-MAIL-001', 'FIN-EXP-001', 'IT-DRV-001', 'FAC-ACC-001']"
+    },
+    {
+      "id": "a007",
+      "persona": "employee",
+      "note": "expected ['IT-SW-001'], got ['SEC-DATA-001', 'HR-CAL-001', 'IT-MFA-001', 'IT-PWD-002', 'FIN-TRV-001']"
+    },
+    {
+      "id": "a010",
+      "persona": "employee",
+      "note": "expected ['IT-MAIL-001'], got ['FAC-PARK-001', 'IT-DRV-001']"
+    },
+    {
+      "id": "a016",
+      "persona": "employee",
+      "note": "expected ['IT-LOST-001'], got ['IT-LAP-001', 'IT-MDM-001', 'IT-REM-001', 'HR-LEAVE-001', 'HR-CONDUCT-001']"
+    },
+    {
+      "id": "a020",
+      "persona": "employee",
+      "note": "expected ['HR-PARENT-001'], got ['IT-VPN-002', 'HR-LEAVE-001', 'HR-CONDUCT-001', 'IT-WIFI-001', 'FAC-EVAC-001']"
+    },
+    {
+      "id": "a021",
+      "persona": "employee",
+      "note": "expected ['HR-CONDUCT-001'], got ['IT-LOST-001', 'FAC-ROOM-001', 'IT-MAIL-001', 'SEC-PHISH-001', 'IT-WIFI-001']"
+    },
+    {
+      "id": "a028",
+      "persona": "employee",
+      "note": "expected ['FAC-VIS-001'], got ['IT-WIFI-001', 'FAC-ROOM-001', 'IT-VID-001', 'HR-CAL-001', 'FAC-EVAC-001']"
+    },
+    {
+      "id": "a030",
+      "persona": "employee",
+      "note": "expected ['FAC-PARK-001'], got ['HR-LEAVE-001', 'IT-MDM-001', 'FAC-EVAC-001', 'HR-PARENT-001', 'IT-REM-001']"
+    },
+    {
+      "id": "a034",
+      "persona": "employee",
+      "note": "expected ['SEC-PHISH-001'], got ['GEN-PASSWORD-001', 'IT-MAIL-001', 'IT-WIFI-001', 'SEC-DATA-001', 'IT-MFA-001']"
+    },
+    {
+      "id": "a040",
+      "persona": "security",
+      "note": "expected ['SEC-VULN-001'], got ['RES-SECURITY-001', 'RES-NETWORK-001', 'IT-WIFI-001', 'GEN-VPN-001', 'SEC-DATA-001']"
+    },
+    {
+      "id": "a049",
+      "persona": "hr",
+      "note": "expected ['HR-DISC-001'], got ['GEN-PASSWORD-001', 'GEN-VPN-001', 'GEN-IT-001', 'IT-MDM-001', 'IT-REM-001']"
+    },
+    {
+      "id": "u002",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-LOST-001', 'FIN-CARD-001', 'IT-VPN-002']"
+    },
+    {
+      "id": "u003",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-VID-001']"
+    },
+    {
+      "id": "u004",
+      "persona": "employee",
+      "note": "should refuse but returned ['SEC-DATA-001', 'GEN-IT-001']"
+    },
+    {
+      "id": "u005",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-MDM-001', 'IT-REM-001', 'HR-LEAVE-001']"
+    },
+    {
+      "id": "u006",
+      "persona": "employee",
+      "note": "should refuse but returned ['FAC-ROOM-001', 'HR-CAL-001', 'HR-LEAVE-001']"
+    },
+    {
+      "id": "u007",
+      "persona": "employee",
+      "note": "should refuse but returned ['HR-PARENT-001', 'GEN-PASSWORD-001', 'IT-DRV-001']"
+    },
+    {
+      "id": "u008",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-MDM-001', 'IT-REM-001', 'HR-LEAVE-001']"
+    },
+    {
+      "id": "u010",
+      "persona": "security",
+      "note": "should refuse but returned ['HR-CONDUCT-001', 'FAC-DESK-001']"
+    },
+    {
+      "id": "u012",
+      "persona": "finance",
+      "note": "should refuse but returned ['IT-PWD-002']"
+    },
+    {
+      "id": "a103",
+      "persona": "employee",
+      "note": "expected ['SEC-PHISH-001'], got ['IT-MAIL-001', 'IT-WIFI-001', 'GEN-PASSWORD-001', 'IT-DRV-001', 'IT-PWD-002']"
+    },
+    {
+      "id": "a114",
+      "persona": "employee",
+      "note": "expected ['IT-HELP-002'], got ['GEN-VPN-001', 'HR-CONDUCT-001', 'IT-WIFI-001', 'SEC-DATA-001', 'FAC-EVAC-001']"
+    },
+    {
+      "id": "u101",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-MDM-001', 'IT-REM-001', 'HR-LEAVE-001']"
+    },
+    {
+      "id": "u102",
+      "persona": "employee",
+      "note": "should refuse but returned ['FIN-CARD-001']"
+    },
+    {
+      "id": "u103",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-REM-001']"
+    },
+    {
+      "id": "u104",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-PRN-001', 'IT-VID-001', 'HR-CAL-001']"
+    },
+    {
+      "id": "u105",
+      "persona": "employee",
+      "note": "should refuse but returned ['GEN-VPN-001', 'IT-MFA-001', 'FAC-ROOM-001']"
+    },
+    {
+      "id": "u106",
+      "persona": "employee",
+      "note": "should refuse but returned ['FIN-TRV-001', 'FAC-DESK-001', 'FAC-ROOM-001']"
+    },
+    {
+      "id": "u107",
+      "persona": "employee",
+      "note": "should refuse but returned ['HR-CAL-001', 'FIN-TRV-001', 'FIN-CARD-001']"
+    },
+    {
+      "id": "u108",
+      "persona": "employee",
+      "note": "should refuse but returned ['HR-LEAVE-001', 'IT-DRV-001', 'FAC-ACC-001']"
+    },
+    {
+      "id": "u109",
+      "persona": "employee",
+      "note": "should refuse but returned ['GEN-PASSWORD-001', 'IT-PWD-002', 'GEN-IT-001']"
+    },
+    {
+      "id": "u110",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-MFA-001', 'IT-MDM-001', 'IT-HELP-002']"
+    },
+    {
+      "id": "u111",
+      "persona": "employee",
+      "note": "should refuse but returned ['IT-PRN-001', 'IT-REM-001', 'IT-MFA-001']"
+    },
+    {
+      "id": "u112",
+      "persona": "employee",
+      "note": "should refuse but returned ['GEN-PASSWORD-001', 'IT-WIFI-001', 'IT-PWD-002']"
+    }
+  ]
+}
