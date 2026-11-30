@@ -1,0 +1,71 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/EVALUATION.md; .github/workflows/ci.yml; src/leyline/evals/__main__.py --json
+CWD: F:\CODEX\leyline-acl-bench
+COMMAND: F:\CODEX\leyline-upstream\.venv\Scripts\python.exe -m leyline.evals --index hybrid --embeddings evals/embeddings.json --seed --reindex --check evals/thresholds.json --json acl-results/phase3/retrieval-hybrid.json
+UTC: 2026-12-11T06:34:50.083486+00:00
+2026-12-11 12:04:55,919 INFO leyline.worker worker heartbeat
+2026-12-11 12:04:56,037 INFO leyline.worker job=4ac0e17a-5687-48c4-85b1-6dd9befd4cb6 kind=ingest document=ad199392-6703-4701-985e-a10dc292ffed attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,096 INFO leyline.worker job=bb81847b-6b8d-4f9a-8794-d8981858aa16 kind=ingest document=7f0709a2-dc1d-4563-98ba-cef6d5f75113 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,150 INFO leyline.worker job=b08e6bc7-6472-4a35-805b-ed391cd8ce44 kind=ingest document=cffa8c62-b150-40dd-a481-1e277777e312 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,201 INFO leyline.worker job=2e269934-53f5-4a1e-acd3-6d3219c19c38 kind=ingest document=60466e04-a509-4740-be1d-24fd416c89c5 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,261 INFO leyline.worker job=d2aeb387-bc4b-4505-a482-37850fdec488 kind=ingest document=4c332902-de3f-4d17-b5d6-c0c521c1191b attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,322 INFO leyline.worker job=bb6b1d9b-c696-4aea-8241-c882140bdd2c kind=ingest document=32f57875-7fdd-43b0-ad21-59e106ae6956 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,370 INFO leyline.worker job=88fe83a4-526e-415a-b2f0-2d4fa8317933 kind=ingest document=3e33cdd7-189a-499d-93ec-0f912d529ad2 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,430 INFO leyline.worker job=35cfda55-86b5-41d8-b6cb-e225884f32ed kind=ingest document=28682c8b-a7c8-4dd7-a3ce-a3e2ada00435 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,531 INFO leyline.worker job=dcbe7121-e7eb-45b5-92df-fadafb13abae kind=ingest document=cc984836-b104-4ec9-b407-1df26a59072d attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,595 INFO leyline.worker job=57cd4822-697e-4e8e-b2b2-82de0d65b39b kind=ingest document=557d8c66-b9e1-40a3-954e-8e6c0ae7bb32 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,666 INFO leyline.worker job=d76d78e7-0ad2-4cd5-beb7-c365153acdec kind=ingest document=6e408f02-4075-4f77-bf3d-347afd512274 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,741 INFO leyline.worker job=c814bb39-83bb-4b84-b164-1748c77e1fa4 kind=ingest document=3fe617fe-6cbe-4e85-ac21-375de3b9a7d3 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,798 INFO leyline.worker job=9f85ea15-d9f9-4312-a8c2-4cffa3fb9c02 kind=ingest document=677be1ed-e041-4e8a-8e47-28249fac1e6b attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,860 INFO leyline.worker job=6705b17e-d744-4274-b0bd-446ef61adbbe kind=ingest document=9cfaa46c-2abe-4d23-9a1a-68fe59604e29 attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,909 INFO leyline.worker job=c0d69aeb-1085-47d1-98b6-199300fa8673 kind=ingest document=9687de12-6d65-498a-9445-9c7be88ea32b attempt=1/5 outcome=indexed
+2026-12-11 12:04:56,969 INFO leyline.worker job=f058450f-2e8b-4f17-95fe-f50a022f8f6f kind=ingest document=b664ac2b-33ca-478a-bd96-f4c6b4c39437 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,016 INFO leyline.worker job=d86a4bd9-eb0a-41b2-8839-aa69d4cc89f4 kind=ingest document=68ca40b3-85f1-44d7-8166-e7615e41e291 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,077 INFO leyline.worker job=a32698e7-ad1e-4f26-b5e2-f7cc964d5a69 kind=ingest document=4cc6c952-4245-4c45-9ce3-dc6cfe135977 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,138 INFO leyline.worker job=168676b1-2da2-4d85-b6db-8cf5a9328735 kind=ingest document=0b501b56-2a67-4f62-8135-0d55e473e984 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,188 INFO leyline.worker job=263675ae-b576-4d34-91cb-19116c388051 kind=ingest document=82219f74-af80-4d23-854f-a57ec16aa487 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,240 INFO leyline.worker job=1e61cc70-4e30-4aa9-b9ea-2b28e02a3468 kind=ingest document=c702002b-64fa-4111-8e75-29650785b31f attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,301 INFO leyline.worker job=5314b0d4-682f-4723-861d-c883f298cd63 kind=ingest document=eab6d65f-2108-4ff9-b194-f3d4e16a2096 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,361 INFO leyline.worker job=b2f241df-a218-4681-b80b-b7d94cf43dd5 kind=ingest document=af40181e-e6e3-4c4e-b0f9-6467e71b752b attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,407 INFO leyline.worker job=65218c50-f88a-4259-ab83-1df7a328a01b kind=ingest document=d42f0bc8-ce73-40bd-96d5-d88821f225ae attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,467 INFO leyline.worker job=f451be9c-52fe-4d93-9d4e-d0c54e8f58b2 kind=ingest document=9a2609d4-9c6c-4a65-a049-441d911bc8ce attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,528 INFO leyline.worker job=4ca5626b-8adf-42c7-b7f3-68508b637b77 kind=ingest document=f0607543-2d78-40fb-8f65-6d198d695d1a attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,587 INFO leyline.worker job=25042c4f-331a-4253-81b8-af9fb6c31197 kind=ingest document=91b1d408-9cf4-4be4-8bc0-f71b10396a6c attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,633 INFO leyline.worker job=b1437abb-586d-489f-a872-c4ff6d59ef35 kind=ingest document=c4eccf65-a478-4d39-8799-d8bfc7aba29b attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,692 INFO leyline.worker job=6e1fd748-f677-4c08-931f-1518e4ed5018 kind=ingest document=88745520-2940-426e-8b00-542ae92122d5 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,753 INFO leyline.worker job=0717b358-76d4-4720-8024-415ad0b62709 kind=ingest document=d37ef65a-7e0c-4a1a-9866-e9e36ab3a22f attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,815 INFO leyline.worker job=a58cb4ae-aa3d-470b-88fd-28e4b27f6336 kind=ingest document=58154af2-e220-4332-927f-aa1b05223b63 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,874 INFO leyline.worker job=8738240a-7086-4772-ace2-0df44b4581a5 kind=ingest document=2a3ec129-29cf-4950-a7b1-d257ac05ccf5 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,934 INFO leyline.worker job=241a57b2-7a55-4ee2-98a0-cb75d74fba94 kind=ingest document=21ee13ff-22ba-4c55-bafd-d625dc1082a8 attempt=1/5 outcome=indexed
+2026-12-11 12:04:57,993 INFO leyline.worker job=167bdb7a-c086-40c1-843a-62842b44973e kind=ingest document=c5a9ae0f-ec93-4671-887e-faee933b5085 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,045 INFO leyline.worker job=b4d672b7-c603-4e19-9b1f-764b50a9435d kind=ingest document=bc2402d4-8483-478f-9d86-78ef16a0acce attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,104 INFO leyline.worker job=240c6f3a-38ce-4483-939b-a865a1a7c3b5 kind=ingest document=332a1146-cf33-4475-ab5a-4174473524a7 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,156 INFO leyline.worker job=24fd9e1c-bdb5-4d0a-8c6d-1f4d353c92f0 kind=ingest document=2050af80-4d71-43a4-b763-28fa75cf5f84 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,216 INFO leyline.worker job=a6b9f669-367b-4fc6-b807-21a416b9f3db kind=ingest document=4f5c1f79-2664-4348-9724-ed838814be92 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,275 INFO leyline.worker job=d19eb2fd-8dca-4434-88ab-ac6d9d2a8531 kind=ingest document=4f9a6ea8-5483-48c5-96e0-e3ac184c19ad attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,323 INFO leyline.worker job=42063f9d-49d5-4bea-8ed8-469e16e7c22f kind=ingest document=2f381bd6-93d0-47f3-9022-fb3d0065f3b6 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,382 INFO leyline.worker job=c5915574-8e0d-446b-b5e1-fec8057c70b3 kind=ingest document=db0f29b7-46ab-47f5-8917-3d3143996952 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,432 INFO leyline.worker job=6c3eacae-1c86-44fb-8d3f-092a5af30fbe kind=ingest document=a848ef78-59d6-451c-835b-090aef9cfb4d attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,491 INFO leyline.worker job=8d0b58f9-2a3d-4225-9343-6ae43bb1c865 kind=ingest document=167c9331-1877-4f6d-a45d-e69677dd6f77 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,538 INFO leyline.worker job=86751e12-ebd2-4dec-aae5-bfce79dff6e5 kind=ingest document=5a137840-ab59-4d7f-b0fd-0af8101dcc5f attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,586 INFO leyline.worker job=e52f189b-c6d2-42bb-9d02-b46855c1bbfc kind=ingest document=fdd94d23-0b1a-4636-9cf7-10233a685642 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,634 INFO leyline.worker job=041f202d-2d5c-480c-a9e7-13c608e013a4 kind=ingest document=84546bb8-857d-4e1c-8c6c-2165586b2d86 attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,681 INFO leyline.worker job=b11b0f21-f277-401b-b1ee-a827096930df kind=ingest document=c1127f0d-9525-4a2e-9c04-e8d01f75137b attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,728 INFO leyline.worker job=64cedbdf-9cea-4c6f-8168-53d08404796f kind=ingest document=3dbde449-d526-427f-9602-cd257a3cf93c attempt=1/5 outcome=indexed
+2026-12-11 12:04:58,774 INFO leyline.worker job=9d389f06-eeb1-4bf7-aabb-c7d0d25127d6 kind=ingest document=c3d26d7b-1585-455c-a2b6-4dc16057ed24 attempt=1/5 outcome=indexed
+index: hybrid   limit: 20 chunks/question   min_similarity=0.58 min_lexical=0.5 max_chunks_per_document=2
+cases: 126  (answerable 78, restricted 24, unanswerable 24)
+
+  recall@1              0.910
+  recall@3              0.987
+  recall@5              1.000
+  mrr                   0.949
+  refusal_rate          0.833   (unanswerable: no hits)
+  near_refusal_rate     0.083   (unanswerable but close to covered topics)
+  restricted_pass_rate  1.000   (no forbidden doc)
+  acl_leaks             0       (MUST be 0)
+  avg_docs_returned     6.67
+
+thresholds: all met
+
+EXIT CODE: 0
