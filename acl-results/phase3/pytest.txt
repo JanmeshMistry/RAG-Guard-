@@ -1,0 +1,135 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/DEVELOPMENT.md; .github/workflows/ci.yml
+CWD: F:\CODEX\leyline-acl-bench
+COMMAND: F:\CODEX\leyline-upstream\.venv\Scripts\python.exe -m pytest --cov --cov-report=term-missing --cov-report=xml:acl-results/phase3/coverage.xml --junitxml=acl-results/phase3/pytest.xml
+UTC: 2026-12-11T06:34:34.940244+00:00
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: F:\CODEX\leyline-acl-bench
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0
+collected 1590 items
+
+tests\test_access_matrix.py ............................................ [  2%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+.........................                                                [ 13%]
+tests\test_acl_evaluation.py ...............                             [ 14%]
+tests\test_adapters_and_cli.py ..........................                [ 15%]
+tests\test_admin_api.py .......................................          [ 18%]
+tests\test_alerts.py ...........                                         [ 19%]
+tests\test_answer_cache.py .......                                       [ 19%]
+tests\test_answer_evals.py ......................                        [ 20%]
+tests\test_answers_replay.py ....                                        [ 21%]
+tests\test_auth_flow.py ...................................              [ 23%]
+tests\test_chat_access.py ..............                                 [ 24%]
+tests\test_chunker_and_validation.py ................................... [ 26%]
+.............................................                            [ 29%]
+tests\test_config.py .............................                       [ 31%]
+tests\test_conversations.py ...........................................  [ 33%]
+tests\test_csrf_and_headers.py .......................                   [ 35%]
+tests\test_database_tls.py ...........                                   [ 35%]
+tests\test_db_schema.py ..................                               [ 37%]
+tests\test_docs.py .......................                               [ 38%]
+tests\test_e2e_login.py ......                                           [ 38%]
+tests\test_embedding_text.py ......                                      [ 39%]
+tests\test_error_pages.py ............                                   [ 40%]
+tests\test_eval_embeddings.py .......................                    [ 41%]
+tests\test_evals.py ...........................................          [ 44%]
+tests\test_evals_azure.py .....                                          [ 44%]
+tests\test_evals_followups.py ...............                            [ 45%]
+tests\test_event_queue.py ..........                                     [ 46%]
+tests\test_event_store_role.py .........                                 [ 46%]
+tests\test_frontend_assets.py ..............                             [ 47%]
+tests\test_frontend_sources.py ......................................    [ 49%]
+tests\test_group_overage.py ............................                 [ 51%]
+tests\test_guardrails.py ...............................                 [ 53%]
+tests\test_hybrid_search.py ..............................               [ 55%]
+tests\test_infra.py ...............s....................                 [ 57%]
+tests\test_ingestion_service.py ........................................ [ 60%]
+                                                                         [ 60%]
+tests\test_llm.py ............................                           [ 62%]
+tests\test_login_theme.py .......................                        [ 63%]
+tests\test_managed_identity.py ...................................       [ 65%]
+tests\test_parsers.py ....................................               [ 67%]
+tests\test_principal_and_authorization.py .............................. [ 69%]
+....                                                                     [ 70%]
+tests\test_rate_limit.py ............                                    [ 70%]
+tests\test_redteam.py ......................                             [ 72%]
+tests\test_regressions.py ............................                   [ 74%]
+tests\test_release_safety.py .............................               [ 75%]
+tests\test_reranking.py .............................                    [ 77%]
+tests\test_restore_drill.py .......                                      [ 78%]
+tests\test_rewrite_policy.py ....................                        [ 79%]
+tests\test_search_acl.py .................................               [ 81%]
+tests\test_search_contract.py .......................................... [ 84%]
+........................................................................ [ 88%]
+.............................................                            [ 91%]
+tests\test_security_events.py .........                                  [ 92%]
+tests\test_seed_worker_readiness.py .................................... [ 94%]
+.                                                                        [ 94%]
+tests\test_sessions.py ................                                  [ 95%]
+tests\test_telemetry.py .........                                        [ 95%]
+tests\test_tickets.py ................................                   [ 97%]
+tests\test_usage.py ...........                                          [ 98%]
+tests\test_workflows.py ......................                           [100%]
+
+============================== warnings summary ===============================
+..\leyline-upstream\.venv\Lib\site-packages\coverage\core.py:108
+  F:\CODEX\leyline-upstream\.venv\Lib\site-packages\coverage\core.py:108: CoverageWarning: Couldn't import C tracer: DLL load failed while importing tracer: An Application Control policy has blocked this file. (no-ctracer); see https://coverage.readthedocs.io/en/7.17.2/messages.html#warning-no-ctracer
+    warn(f"Couldn't import C tracer: {IMPORT_ERROR}", slug="no-ctracer", once=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: F:\CODEX\leyline-acl-bench\acl-results\phase3\pytest.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+src\leyline\adapters\llm_openai.py            72      2     22      2    96%   133->125, 142-143
+src\leyline\adapters\search_postgres.py      126      2     24      0    99%   202-203
+src\leyline\adapters\tickets_postgres.py      97      5     24      6    91%   141, 143, 164, 173, 188, 193->195
+src\leyline\app.py                           137      4     24      1    97%   246-248, 265
+src\leyline\auth\access.py                    61      1     18      1    97%   41
+src\leyline\auth\azure_identity.py            64      1      8      0    99%   111
+src\leyline\auth\csrf.py                      35      2     10      2    91%   32, 45
+src\leyline\auth\graph.py                     47      1     10      0    98%   68
+src\leyline\auth\principal.py                 66      2     16      1    96%   51, 142
+src\leyline\auth\sessions.py                 110      4     28      3    95%   64-65, 125-126, 158->161, 193->exit
+src\leyline\config.py                        192      2     52      1    99%   295, 403
+src\leyline\db\__main__.py                    38      1     16      1    96%   55
+src\leyline\db\migrate.py                     43      2      4      2    91%   55, 62
+src\leyline\evals\__main__.py                247     36     82      8    84%   102, 175-176, 180, 183-186, 197-217, 221-232, 263, 367-368, 412-419, 421-426, 502-505, 511, 525-526
+src\leyline\evals\answers.py                 195     46     48      2    74%   395->404, 408-506, 510
+src\leyline\evals\embeddings.py               67      2     14      2    95%   40, 48
+src\leyline\evals\golden.py                   88      0     42      1    99%   83->80
+src\leyline\evals\runner.py                  127      2     42      1    98%   95-98
+src\leyline\frontend.py                       56      0     14      1    99%   66->exit
+src\leyline\ingestion\chunker.py              56      0     22      1    99%   88->55
+src\leyline\ingestion\parsers.py             170      3     72      6    96%   200, 221, 223->214, 225->214, 232->226, 244
+src\leyline\ingestion\service.py             293     13     78     14    93%   396, 480, 507, 512, 515-516, 519, 591, 596, 599, 605, 620, 635, 636->647, 639->647
+src\leyline\seed.py                           76     10     16      2    85%   123-140, 144
+src\leyline\services\chat_service.py         231      0     52      3    99%   485->489, 492->527, 515->517
+src\leyline\services\conversations.py         95      1     14      1    98%   93
+src\leyline\services\escalation.py            38      2     14      2    92%   43, 47
+src\leyline\services\event_queue.py           66      2      8      0    97%   106-107
+src\leyline\services\llm.py                   24      1      4      1    93%   86
+src\leyline\services\logger.py                33      0      8      1    98%   26->31
+src\leyline\services\reranking.py             21      0      6      1    96%   40->36
+src\leyline\telemetry.py                      96      6      8      1    93%   105-119
+src\leyline\web\admin.py                     100      2     16      1    97%   45, 65
+src\leyline\web\auth.py                      121      3     26      6    94%   144, 181->183, 211->221, 243, 250, 256->258
+src\leyline\web\chat.py                      123      2     34      2    97%   117, 222
+src\leyline\wiring.py                         64      3     16      4    91%   85, 89, 133, 157->159
+src\leyline\worker.py                         77     18     20      3    74%   76-77, 118-148, 152
+--------------------------------------------------------------------------------------
+TOTAL                                       4832    181   1096     84    95%
+
+42 files skipped due to complete coverage.
+Coverage XML written to file acl-results/phase3/coverage.xml
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_infra.py:247: the Bicep compiler is not installed
+=========== 1589 passed, 1 skipped, 1 warning in 829.93s (0:13:49) ============
+
+EXIT CODE: 0
