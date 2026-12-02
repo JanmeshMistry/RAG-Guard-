@@ -1,0 +1,15 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/THREAT_MODEL.md (test files); docs/DEVELOPMENT.md (pytest)
+CWD: F:\CODEX\leyline-acl-bench
+COMMAND: F:\CODEX\leyline-upstream\.venv\Scripts\python.exe -m pytest tests/test_redteam.py tests/test_chat_access.py tests/test_guardrails.py tests/test_conversations.py tests/test_access_matrix.py tests/test_llm.py tests/test_rate_limit.py tests/test_security_events.py tests/test_ingestion_service.py tests/test_regressions.py tests/test_sessions.py tests/test_csrf_and_headers.py -q --junitxml=acl-results/phase3/security-tests.xml
+UTC: 2026-12-11T06:49:01.942599+00:00
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+........................................................................ [ 90%]
+...............................................                          [100%]
+479 passed in 53.51s
+
+EXIT CODE: 0
