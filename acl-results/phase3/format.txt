@@ -1,0 +1,8 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/DEVELOPMENT.md
+CWD: F:\CODEX\leyline-acl-bench
+COMMAND: F:\CODEX\leyline-upstream\.venv\Scripts\python.exe -m ruff format --check .
+UTC: 2026-12-11T06:33:51.210736+00:00
+230 files already formatted
+
+EXIT CODE: 0
