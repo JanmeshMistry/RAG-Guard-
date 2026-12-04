@@ -1,0 +1,84 @@
+MODEL PATH: FAKE (or no model for tooling)
+SOURCE: docs/DEVELOPMENT.md; frontend/package.json
+CWD: F:\CODEX\leyline-acl-bench\frontend
+COMMAND: C:\WINDOWS\system32\cmd.exe /d /c "npm run check"
+UTC: 2026-12-11T06:42:32.148805+00:00
+
+> leyline-frontend@0.1.0 check
+> npm run lint && npm run typecheck && npm test && npm run build && npm run budget
+
+
+> leyline-frontend@0.1.0 lint
+> eslint src
+
+
+> leyline-frontend@0.1.0 typecheck
+> tsc --noEmit && tsc --noEmit -p e2e
+
+
+> leyline-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 F:/CODEX/leyline-acl-bench/frontend
+
+
+ Test Files  10 passed (10)
+      Tests  99 passed (99)
+   Start at  12:12:44
+   Duration  4.73s (environment 96%, transform 2%, import 1%, tests 1%)
+
+
+> leyline-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+../src/leyline/static/dist/assets/silkscreen-latin-700-normal-BjMPLkh0.woff        4.60 kB
+../src/leyline/static/dist/assets/silkscreen-latin-400-normal-D0DfPJut.woff        4.94 kB
+../src/leyline/static/dist/assets/silkscreen-latin-700-normal-CSE2nhgM.woff2       7.52 kB
+../src/leyline/static/dist/assets/silkscreen-latin-400-normal-CtPo2yA5.woff2       8.40 kB
+../src/leyline/static/dist/manifest.json                                          11.71 kB │ gzip: 1.00 kB
+../src/leyline/static/dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2  21.16 kB
+../src/leyline/static/dist/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2  21.86 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff    22.10 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2   22.58 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff    23.87 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff    23.91 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2   24.18 kB
+../src/leyline/static/dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2   24.25 kB
+../src/leyline/static/dist/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff   27.49 kB
+../src/leyline/static/dist/assets/jetbrains-mono-latin-600-normal-BfsvjouI.woff   28.18 kB
+../src/leyline/static/dist/assets/main-BodAW2p_.css                               27.49 kB │ gzip: 6.46 kB
+../src/leyline/static/dist/assets/error-Cq6FgEYe.js                                0.21 kB │ gzip: 0.19 kB
+../src/leyline/static/dist/assets/confirm-CLw459au.js                              0.38 kB │ gzip: 0.27 kB
+../src/leyline/static/dist/assets/landing-CA0ZVBn2.js                              0.48 kB │ gzip: 0.31 kB
+../src/leyline/static/dist/assets/dom-CyjyOl-6.js                                  0.73 kB │ gzip: 0.44 kB
+../src/leyline/static/dist/assets/ticket-dialog-CZZIFU7o.js                        0.86 kB │ gzip: 0.47 kB
+../src/leyline/static/dist/assets/chrome-DdOWUchH.js                               1.04 kB │ gzip: 0.59 kB
+../src/leyline/static/dist/assets/dither-DDbOu_T0.js                               1.74 kB │ gzip: 1.05 kB
+../src/leyline/static/dist/assets/globe-DUABDnbZ.js                                2.09 kB │ gzip: 1.16 kB
+../src/leyline/static/dist/assets/pixel-icon-BDKZuBTL.js                           2.55 kB │ gzip: 0.74 kB
+../src/leyline/static/dist/assets/monitoring-B3pAsWSR.js                           4.23 kB │ gzip: 1.96 kB
+../src/leyline/static/dist/assets/tickets-ChQ9J4xB.js                              4.56 kB │ gzip: 1.94 kB
+../src/leyline/static/dist/assets/admin-Cj7UqkY3.js                                4.94 kB │ gzip: 2.07 kB
+../src/leyline/static/dist/assets/chat-DFjajQBV.js                                 9.63 kB │ gzip: 3.99 kB
+
+✓ built in 242ms
+
+> leyline-frontend@0.1.0 budget
+> node scripts/check-budget.mjs
+
+entry              js gz    css gz
+admin             4.0 KB    6.3 KB
+chat              7.5 KB    6.3 KB
+error             2.9 KB    6.3 KB
+landing           3.2 KB    6.3 KB
+monitoring        2.9 KB    6.3 KB
+tickets           4.1 KB    6.3 KB
+budgets: 30 KB JavaScript, 15 KB CSS per page (gzip)
+
+EXIT CODE: 0
