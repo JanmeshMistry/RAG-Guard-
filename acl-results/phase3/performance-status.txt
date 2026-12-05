@@ -1,0 +1,18 @@
+PERFORMANCE: NOT RUN
+Model path: no performance run; other Phase 3 evaluations use FAKE.
+Source: docs/LOAD_TEST.md, "What it measures" and "Running it".
+The documented benchmark uses live local Ollama embeddings plus a fake chat
+generator. Phase 3 preflight found no ollama or locust on PATH, no cached
+ollama/ollama container image, and no responding localhost:11434 endpoint.
+The running stack has no live embedding service configured.
+These prerequisite observations are saved in preflight.txt.
+No performance command was executed and no performance measurements exist.
+Do not quote pytest duration as request latency or reuse upstream load numbers.
+The literal placeholder remains: REPLACE WITH ACTUAL PERFORMANCE OUTPUT
+
+Documented commands (NOT EXECUTED):
+python loadtest/fake_llm.py &
+docker compose -f compose.yaml -f loadtest/compose.loadtest.yaml up -d app
+locust -f loadtest/locustfile.py --headless -u 24 -r 3 -t 150s --reset-stats --host http://localhost:8000 --csv loadtest/results/run
+Normal configuration restoration, if this profile is used in a later run:
+docker compose up -d app

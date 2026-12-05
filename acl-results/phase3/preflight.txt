@@ -1,0 +1,24 @@
+MODEL PATH: FAKE; no live generation or embedding service has been configured by this run.
+2026-12-11T12:03:52.6686104+05:30
+Python 3.12.16
+9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae
+1e859c6388becd741b73ca8b415aec3349c30cc1
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+
+TotalVisibleMemorySize FreePhysicalMemory
+---------------------- ------------------
+              16478072            2623424
+
+
+
+NumberOfLogicalProcessors
+-------------------------
+                       12
+
+
+ollama : NOT AVAILABLE on PATH
+locust : NOT AVAILABLE on PATH
+Cached Ollama images:
+Ollama localhost:11434: connection unavailable
+Locust importable in the host virtual environment: False

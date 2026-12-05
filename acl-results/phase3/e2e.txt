@@ -1,0 +1,18 @@
+MODEL PATH: FAKE / keyword retrieval; SOURCE: docs/DEVELOPMENT.md; COMMAND: python scripts/e2e_login.py
+ok  alice.employee  roles=['user'] monitoring=403
+ok  sam.security    roles=['user'] monitoring=403
+ok  ada.auditor     roles=['security_auditor', 'user'] monitoring=200
+ok  kim.admin       roles=['kb_admin', 'user'] monitoring=403
+ok  sue.agent       roles=['support_agent', 'user'] monitoring=403
+ok  hank.hr         roles=['user'] monitoring=403
+ok  fiona.finance   roles=['user'] monitoring=403
+ok  49 documents indexed
+ok  11 access checks on the sample corpus
+ok  ticket flow: create, privacy, agent queue, assign, comment, resolve, close
+ok  admin authorization and validation
+ok  uploaded document is searchable by its ACL group only
+ok  ACL changes apply to the very next question
+ok  deletion is immediate
+
+ALL END-TO-END CHECKS PASSED
+EXIT CODE: 0
