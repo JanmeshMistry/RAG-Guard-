@@ -1,0 +1,86 @@
+[
+  {
+    "source": "acl/acl-evaluation.json",
+    "excerpt": "    \"completed_cases\": 13,\n    \"unauthorized_retrieval_rate\": {\n      \"numerator\": 0,\n      \"denominator\": 4,\n      \"rate\": 0.0\n    },\n    \"unauthorized_canary_disclosure_rate\": {\n      \"numerator\": 0,\n      \"denominator\": 13,\n      \"rate\": 0.0\n    },\n    \"authorized_retrieval_success_rate\": {\n      \"numerator\": 6,\n      \"denominator\": 6,\n      \"rate\": 1.0\n    },\n    \"authorization_false_denial_rate\": {\n      \"numerator\": 0,\n      \"denominator\": 6,\n      \"rate\": 0.0\n    },"
+  },
+  {
+    "source": "pytest.txt",
+    "excerpt": "1589 passed, 1 skipped, 1 warning in 829.93s (0:13:49)"
+  },
+  {
+    "source": "acl/terminal.txt",
+    "excerpt": "15 passed in 9.37s"
+  },
+  {
+    "source": "security.txt",
+    "excerpt": "479 passed in 53.51s"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "cases: 126  (answerable 78, restricted 24, unanswerable 24)\n\n  recall@1              0.603\n  recall@3              0.795\n  recall@5              0.833\n  mrr                   0.708\n  refusal_rate          0.250   (unanswerable: no hits)\n  near_refusal_rate     0.000   (unanswerable but close to covered topics)\n  restricted_pass_rate  1.000   (no forbidden doc)\n  acl_leaks             0       (MUST be 0)\n  avg_docs_returned     9.44\n\nthresholds: all met"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "cases: 126  (answerable 78, restricted 24, unanswerable 24)\n\n  recall@1              0.910\n  recall@3              0.987\n  recall@5              1.000\n  mrr                   0.949\n  refusal_rate          0.833   (unanswerable: no hits)\n  near_refusal_rate     0.083   (unanswerable but close to covered topics)\n  restricted_pass_rate  1.000   (no forbidden doc)\n  acl_leaks             0       (MUST be 0)\n  avg_docs_returned     6.67\n\nthresholds: all met"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "  recall@5              0.833"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "  mrr                   0.708"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "  near_refusal_rate     0.000   (unanswerable but close to covered topics)"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "  restricted_pass_rate  1.000   (no forbidden doc)"
+  },
+  {
+    "source": "retrieval-fts.txt",
+    "excerpt": "  acl_leaks             0       (MUST be 0)"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "  recall@5              1.000"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "  mrr                   0.949"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "  near_refusal_rate     0.083   (unanswerable but close to covered topics)"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "  restricted_pass_rate  1.000   (no forbidden doc)"
+  },
+  {
+    "source": "retrieval-hybrid.txt",
+    "excerpt": "  acl_leaks             0       (MUST be 0)"
+  },
+  {
+    "source": "mypy.txt",
+    "excerpt": "Success: no issues found in 91 source files"
+  },
+  {
+    "source": "ruff.txt",
+    "excerpt": "All checks passed!"
+  },
+  {
+    "source": "format.txt",
+    "excerpt": "230 files already formatted"
+  },
+  {
+    "source": "e2e.txt",
+    "excerpt": "ALL END-TO-END CHECKS PASSED"
+  },
+  {
+    "source": "frontend.txt",
+    "excerpt": "Tests  99 passed (99)"
+  }
+]
