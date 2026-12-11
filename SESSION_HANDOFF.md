@@ -1,5 +1,116 @@
 # Session handoff
 
+## Revised Phase 4 publication — 2026-12-12
+
+The owner requested 20–25 commits with assigned earlier author/committer dates
+and supplied https://github.com/JanmeshMistry/RAG-Guard-.git. The revised
+`research-acl` branch has 23 logical commits; the old six-commit publication is
+preserved on `publication-original-timestamps`, and tested history on `master`.
+The assigned dates are explicitly disclosed as publication metadata, not actual
+development chronology. Original result timestamps and source hashes are intact.
+Placeholder commit email: janmesh008@gmail.com, as instructed by the owner.
+Destination is the owner's initially empty public repository; only this branch
+is intended for its `main` branch. No production code changed in this revision.
+Local final checks and push receipt: acl-results/phase4-revised/.
+Earlier preparation notes below are historical and superseded by this section.
+
+## Phase 4 preparation — 2026-12-12
+
+Publication branch: `research-acl`; original validation history retained on
+local `master`. Six logical publication commits use normal current timestamps
+and placeholder email `janmesh008@gmail.com`. See docs/PUBLICATION.md for the
+history and selected evidence policy. No implementation changed during this
+reorganization. Phase 3 result hashes still identify the original tested code.
+Full logs, sessions, coverage and local environments are excluded from Git.
+The destination repository and email approval are still pending; do not push
+until the user confirms them. Phase 4 check records are in acl-results/phase4/.
+
+## Phase 3 closeout — 2026-12-12
+
+Phase 3 documents are written: README.md, report.md, cheatsheet.md and
+interview_qa.md. Results come from saved Phase 3 command outputs collected
+on 2026-12-11. The report and cheatsheet print previews were visually checked
+at three pages and one page respectively. All result paths use **FAKE**;
+hybrid retrieval replays recorded vectors, not live model inference.
+
+Fresh validation: backend 1589 passed, 1 skipped (Bicep compiler), 1 warning;
+ACL evaluation 15 passed with 13 matrix cases; security subset 479 passed
+(overlaps the full suite); frontend 99 passed. Ruff, formatting, mypy,
+FTS/hybrid thresholds and local Keycloak end-to-end checks passed. ACL normal
+unauthorized retrieval was 0/4, downstream canary disclosure 0/13, authorized
+success 6/6 and false denial 0/6. All three deliberately injected adapter
+violations were blocked downstream. These are finite synthetic checks.
+
+Evidence is in acl-results/phase3/: baseline_log.txt preserves the original
+baseline and appends complete fresh terminal captures; artifact-manifest.json
+lists saved artifact paths and hashes; closeout-checks.json records source
+excerpt/link verification. The original interrupted mypy output capture and
+its successful retry are both retained. Audit excerpts are actual JSON lines
+from the fresh synthetic service run, with their source and timestamp filter
+recorded. Tested implementation: 9b43e8f7cd247c9ee03cd362c7b47f4dcd7ccaae.
+
+Performance is **NOT RUN**: the documented live local embedding endpoint and
+Locust were unavailable. The literal performance placeholder remains in the
+documents; no request-performance result is claimed. Live-model quality,
+CodeQL and production Azure validation are not claimed. Upstream remains
+unchanged. Phase 3 changes are documentation only and are not committed.
+The earlier Phase 1/2 status below is historical.
+
+## Local fork status — 2026-12-10
+
+This section describes the user's local Phase 1/2 workflow; the historical
+upstream phase numbering below is retained as upstream documentation.
+
+**Status:** Phase 1 closed on the user-approved corrected checkout. Upstream
+`1e859c6388becd741b73ca8b415aec3349c30cc1` is untouched. Its original smoke
+script failed on HTTP 429; bounded retries fixed that validation script in a
+separate checkout. Corrected checks: 1574 backend passes/1 Bicep skip, 99
+frontend passes, 17 browser/accessibility passes, Ruff/mypy and offline FTS/
+hybrid gates passed. Evidence: `../leyline-phase1-preserved/baseline_log.txt`.
+
+**Phase 2 extension:** `tests/acl_evaluation.py`, `tests/test_acl_evaluation.py`
+and `scripts/acl_evaluation.py`; instructions in `docs/ACL_EVALUATION.md`.
+First focused run: 15 passed, 13 completed matrix cases, no downstream canary
+disclosure. Three intentional adapter violations were blocked by re-check.
+Reports: `acl-results/run-01/`. Model path: FAKE, not a live model.
+
+**Validation:** full fork backend suite: 1589 passed, 1 Bicep skip, 95%
+coverage. Offline FTS/hybrid thresholds passed (zero ACL leaks). Ruff/format,
+mypy, pip-audit and npm audit passed. Initial secret scan passed. The inherited
+image had 8 HIGH OS-package findings; Dockerfile's existing OS-update step now
+also upgrades glibc/OpenSSL. Rebuilt image and configuration gates passed
+(zero HIGH/CRITICAL fixable findings). Normal fork stack and its full-stack
+authorization check passed. No production authorization change or rebrand.
+
+**Closeout:** final ACL reports are in `acl-results/final/`, generated from
+clean implementation commit `22bb2d1a8cf6f51643dd344ce0fabc1c43e09bf7`:
+15 focused tests passed; 13 completed cases; normal unauthorized retrieval
+0/4, downstream canary disclosure 0/13, authorized success 6/6, false denial
+0/6. Intentional unauthorized adapter results occurred in 3/3 fault cases;
+all were rejected before context/output. Final implementation secret scan
+passed. ZAP's documented passive gate passed with 0 failures and 1 warning;
+scope was only three unauthenticated URLs (root 401 plus two 404 discovery
+URLs), not a signed-in or whole-site scan. Initial stalled image pull and
+successful retry are preserved in the validation logs.
+
+**Pending / not run:** GitHub CodeQL (local CLI/packs unavailable; no hosted
+workflow dispatched), Bicep compilation, live-model answer quality and the
+Ollama-dependent load test. Do not describe these as passing. No further
+project phase has been started.
+
+**Known issues:** no Ollama/live model installed. Normal readiness reports
+503 solely for missing model configuration. Live answer/load gates are not
+claimed. Test suite resets `leyline_test`; do not run concurrent backend
+tests. Offline retrieval evaluations use `leyline_evals_isolated` and a
+separate Azurite container so the application worker cannot corrupt a run.
+
+**Immediate next step:** review `acl-results/validation/PHASE2_RESULT.txt` and
+the JSON/Markdown ACL reports. To reproduce, use the exact command in
+`docs/ACL_EVALUATION.md` with a new output directory. The normal local Compose
+stack uses the fork's patched image with default rate limits; browser-test
+stack is down. Upstream files remain untouched. Later documentation-only
+commits do not change the tested implementation identified in the reports.
+
 > **Last updated:** 2026-11-19, after Phase 8 (Azure deployment): built, deployed and verified; two production-grade gates remain open (see section 10 and the scorecard in `docs/ROADMAP.md`). Phases 0-7 are committed. The user stages and commits everything (check `git log` / `git status` first: the Phase 8 closeout edits and the eval-metric change may not have landed yet).
 > **Read order for a new session:** this file → `CLAUDE.md` (rules that must not be weakened; git-ignored, so it may be missing on a fresh clone) → the doc for whatever you touch.
 > This file records *state and next steps*. It deliberately does not repeat the detail in
