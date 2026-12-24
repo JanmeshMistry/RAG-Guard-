@@ -1,4 +1,4 @@
-# Document-level authorization in a local RAG pipeline
+# RAG-Guard — Document-level authorization in a local RAG pipeline
 
 ## Problem, question and attribution
 
