@@ -1,18 +1,17 @@
-# Leyline: document-level ACL research extension
+# RAG-Guard
 
-This is a **research extension of Leyline**, not a rebuilt enterprise platform.
-Upstream Leyline is by **Cyrus** (**cyruswastaken**),
-<https://github.com/cyruswastaken/Leyline>, under the preserved [MIT license](LICENSE).
-See [ATTRIBUTION.md](ATTRIBUTION.md). The architecture, authentication, authorization,
-retrieval, ingestion, original corpus/tests, frontend and deployment system remain upstream work.
+RAG-Guard tests whether a retrieval-augmented generation (RAG) system keeps
+restricted documents out of search results, model prompts, citations and answers.
 
-Publication history and the evidence inclusion policy are described in
-[docs/PUBLICATION.md](docs/PUBLICATION.md). Selected evaluation artifacts are
-committed; links to full baseline/service logs and coverage refer to ignored
-local evidence only. The publication commits reorganize completed local work
-and are not the upstream development history. Author and committer dates were
-assigned retroactively at the owner's request; they do not establish when the
-work occurred. Original evaluation timestamps remain unchanged.
+[JanmeshMistry](https://github.com/JanmeshMistry) developed the evaluation
+harness for Leyline. It plants unique markers in temporary copies of synthetic
+documents and records where each marker appears. This lets you trace a leak
+even when the final answer looks safe.
+
+**Local results with a simulated model** — In [13 test cases](acl-results/phase3/acl/acl-evaluation.json),
+no unauthorized marker appeared in an answer. All six authorized retrievals succeeded.
+
+[Run the evaluation](#reproduction) · [Read the methodology](docs/ACL_EVALUATION.md) · [Project credits](ATTRIBUTION.md) · [MIT license](LICENSE)
 
 ## Research question and threat model
 
@@ -24,17 +23,16 @@ through a test search adapter. It asks whether those results reach downstream co
 or output. It does not assume that a cooperative model is an authorization boundary.
 The broader upstream threat model is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
-The extension adds a hand-written authorization matrix, unique non-secret canaries,
-stage-specific evidence and JSON/Markdown reports. Its files are
+The evaluation uses a hand-written permission matrix and produces JSON and Markdown reports. See
 [tests/acl_evaluation.py](tests/acl_evaluation.py),
 [tests/test_acl_evaluation.py](tests/test_acl_evaluation.py) and
-[scripts/acl_evaluation.py](scripts/acl_evaluation.py). Ancillary fork changes fix the
+[scripts/acl_evaluation.py](scripts/acl_evaluation.py). Other changes fix the
 smoke script's bounded rate-limit retry and extend the existing container OS-update step.
 No production authorization logic, schema, frontend or model adapter was redesigned.
 
 **All included organizational documents, demo identities and planted canaries are synthetic.**
 Canaries are appended only to temporary test copies of existing corpus documents;
-the shipped corpus and retrieval golden set are not tuned to the extension.
+the shipped corpus and retrieval golden set are not tuned to the evaluation.
 
 ## Local architecture and model labels
 
@@ -260,5 +258,7 @@ outside the tested cases. No model parameters are updated by this work.
   [decision records](docs/adr/README.md), [roadmap](docs/ROADMAP.md).
 - [baseline log](acl-results/phase3/baseline_log.txt), [ACL JSON](acl-results/phase3/acl/acl-evaluation.json), [ACL Markdown](acl-results/phase3/acl/acl-evaluation.md); [captured service logs](acl-results/phase3/service-logs.txt).
 
-`acl-results/` is local, git-ignored evidence. Keep that directory with any shared
-copy of these documents. The original upstream checkout remains untouched.
+This repository includes selected evaluation artifacts. Full service logs and
+coverage files are local only. The publication commits use retroactively assigned
+dates. See [publication history](docs/PUBLICATION.md) for details and
+[project credits](ATTRIBUTION.md) for the Leyline source and contribution breakdown.
