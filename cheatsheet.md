@@ -1,8 +1,8 @@
-# Leyline ACL research extension - cheatsheet
+# RAG-Guard quick reference
 
-**Upstream:** Cyrus / cyruswastaken, <https://github.com/cyruswastaken/Leyline>, MIT.
-The platform and controls are upstream; the contribution is the ACL matrix, canaries,
-stage-specific evidence, reports and focused tests. All documents/canaries are synthetic.
+The evaluation uses synthetic documents and canaries to check document permissions
+in Leyline. The [test matrix and methodology](docs/ACL_EVALUATION.md) explain
+what each stage records. See [project credits](ATTRIBUTION.md) and the [MIT license](LICENSE).
 
 **Architecture/data flow:** Keycloak → group-bearing Redis session → Flask chat →
 PostgreSQL ACL-filtered retrieval → current ACL/version/deletion re-check → bounded
